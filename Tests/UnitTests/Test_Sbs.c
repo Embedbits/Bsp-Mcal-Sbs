@@ -369,13 +369,13 @@ void Ut_Sbs_Get_ModuleVersion_ReturnsVersion( void )
  * \brief   Sbs_Get_DefaultConfig() fills default configuration.
  *
  * \details Fills the structure with a pattern, reads the default configuration, then calls
- *          the function with NULL.
+ *          the function with SBS_NULL_PTR.
  *
  * \par Expected results
  * - SBS_REQUEST_OK, no Fast-mode Plus pin (every item), analog booster inactive, both compensation cells
  *   disabled with the codes of the reset state (NMOS 8, PMOS 7), no break source, FPU interrupts of the reset
  *   state (0x1F).
- * - NULL pointer: SBS_REQUEST_ERROR.
+ * - SBS_NULL_PTR pointer: SBS_REQUEST_ERROR.
  */
 void Ut_Sbs_Get_DefaultConfig_ReturnsDefaults( void )
 {
@@ -415,7 +415,7 @@ void Ut_Sbs_Get_DefaultConfig_ReturnsDefaults( void )
     TEST_ASSERT_EQUAL_HEX32( 0u, config.BreakSource );
     TEST_ASSERT_EQUAL_HEX32( UT_SBS_FPUIMR_RESET, config.FpuInterruptMask );
 
-    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_DefaultConfig( NULL ) );
+    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_DefaultConfig( SBS_NULL_PTR ) );
 }
 
 /* ============================ DEVICE LINE ================================= */
@@ -452,9 +452,9 @@ void Ut_Sbs_Lists_DeviceLine_HaveItemsOfReferenceManual( void )
 /* ============================ INITIALIZATION ============================== */
 
 /**
- * \brief   Sbs_Init() with a NULL configuration is refused.
+ * \brief   Sbs_Init() with an SBS_NULL_PTR configuration is refused.
  *
- * \details Presets noise to the registers, calls the function with NULL, then tries functions
+ * \details Presets noise to the registers, calls the function with SBS_NULL_PTR, then tries functions
  *          which need the initialization.
  *
  * \par Expected results
@@ -464,7 +464,7 @@ void Ut_Sbs_Init_NullConfig_ReturnsErrorNothingWritten( void )
 {
     UtSbs_Preset_Noise( 0u );
 
-    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Init( NULL ) );
+    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Init( SBS_NULL_PTR ) );
 
     UtSbs_Check_Noise( 0u );
     TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Set_FpuInterruptMask( SBS_FPU_INT_NONE ) );
@@ -1232,7 +1232,7 @@ void Ut_Sbs_Set_FmPlus_ReadBackMismatch_ReturnsError( void )
  *
  * \par Expected results
  * - SBS_REQUEST_OK, the pin with the cleared bit reads SBS_FUNCTION_INACTIVE, the others SBS_FUNCTION_ACTIVE.
- * - Pin outside of the list or NULL: SBS_REQUEST_ERROR, the output is not touched.
+ * - Pin outside of the list or SBS_NULL_PTR: SBS_REQUEST_ERROR, the output is not touched.
  */
 void Ut_Sbs_Get_FmPlus_EveryPin_ReadsBit( void )
 {
@@ -1265,7 +1265,7 @@ void Ut_Sbs_Get_FmPlus_EveryPin_ReadsBit( void )
 
     TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_FmPlus( SBS_FMPLUS_PIN_CNT, &state ) );
     TEST_ASSERT_EQUAL_HEX32( UT_SBS_OUTPUT_PATTERN, state );
-    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_FmPlus( SBS_FMPLUS_PIN_PB6, NULL ) );
+    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_FmPlus( SBS_FMPLUS_PIN_PB6, SBS_NULL_PTR ) );
 }
 
 /* ============================== ANALOG BOOSTER ============================ */
@@ -1291,7 +1291,7 @@ void Ut_Sbs_AnalogBooster_Initialized_ReturnsErrorNothingWritten( void )
     TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Set_AnalogBooster( SBS_FUNCTION_INACTIVE ) );
     TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Set_AnalogBooster( (sbs_FunctionState_t)UT_SBS_INVALID_STATE ) );
     TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_AnalogBooster( &state ) );
-    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_AnalogBooster( NULL ) );
+    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_AnalogBooster( SBS_NULL_PTR ) );
 
     TEST_ASSERT_EQUAL_HEX32( UT_SBS_OUTPUT_PATTERN, state );
     UtSbs_Check_Noise( 0u );
@@ -1300,10 +1300,10 @@ void Ut_Sbs_AnalogBooster_Initialized_ReturnsErrorNothingWritten( void )
 /* ======================== I/O COMPENSATION CELLS ========================== */
 
 /**
- * \brief   Sbs_Set_IoCompensation() refuses a NULL pointer and an invalid configuration before any write.
+ * \brief   Sbs_Set_IoCompensation() refuses an SBS_NULL_PTR pointer and an invalid configuration before any write.
  *
- * \details Initializes the module, presets noise, calls the function with NULL, with a mode outside of the list and
- *          with a manual code above 15.
+ * \details Initializes the module, presets noise, calls the function with SBS_NULL_PTR, with a mode outside of the list
+ *          and with a manual code above 15.
  *
  * \par Expected results
  * - SBS_REQUEST_ERROR for every call, no register is written, the RCC module is not used.
@@ -1315,7 +1315,7 @@ void Ut_Sbs_Set_IoCompensation_InvalidParameter_ReturnsErrorNothingWritten( void
     UtSbs_Init_Default();
     UtSbs_Preset_Noise( 0u );
 
-    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Set_IoCompensation( NULL ) );
+    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Set_IoCompensation( SBS_NULL_PTR ) );
     TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Set_IoCompensation( &compConfig ) );
 
     compConfig = UtSbs_Get_CompConfig( SBS_IO_COMP_MODE_MANUAL, SBS_IO_COMP_MODE_DISABLED );
@@ -1491,7 +1491,7 @@ void Ut_Sbs_Set_IoCompensation_Manual_CodeReadBackMismatch_ReturnsError( void )
  * \par Expected results
  * - SBS_FUNCTION_ACTIVE only when at least one cell is enabled and every enabled cell is ready; INACTIVE for the
  *   other cases (also for no enabled cell).
- * - NULL pointer: SBS_REQUEST_ERROR.
+ * - SBS_NULL_PTR pointer: SBS_REQUEST_ERROR.
  */
 void Ut_Sbs_Get_IoCompensationState_ReportsReadyOfEnabledCells( void )
 {
@@ -1523,7 +1523,7 @@ void Ut_Sbs_Get_IoCompensationState_ReportsReadyOfEnabledCells( void )
     TEST_ASSERT_EQUAL( SBS_REQUEST_OK, Sbs_Get_IoCompensationState( &state ) );
     TEST_ASSERT_EQUAL( SBS_FUNCTION_INACTIVE, state );
 
-    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_IoCompensationState( NULL ) );
+    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_IoCompensationState( SBS_NULL_PTR ) );
 }
 
 /* =============================== BREAK SOURCES ============================ */
@@ -1691,7 +1691,7 @@ void Ut_Sbs_Set_BreakSource_ReadBackMismatch_ReturnsError( void )
  * \par Expected results
  * - SBS_REQUEST_OK, the set holds exactly the sources of the set bits (bit 0 lockup, bit 1 SRAM ECC, bit 2 PVD,
  *   bit 3 flash ECC), the reserved bits are ignored.
- * - NULL pointer: SBS_REQUEST_ERROR.
+ * - SBS_NULL_PTR pointer: SBS_REQUEST_ERROR.
  */
 void Ut_Sbs_Get_BreakSource_EveryCombination_DecodesBits( void )
 {
@@ -1722,7 +1722,7 @@ void Ut_Sbs_Get_BreakSource_EveryCombination_DecodesBits( void )
         TEST_ASSERT_EQUAL_HEX32( expected, source );
     }
 
-    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_BreakSource( NULL ) );
+    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_BreakSource( SBS_NULL_PTR ) );
 }
 
 /* ============================ ETHERNET INTERFACE ========================== */
@@ -1869,7 +1869,7 @@ void Ut_Sbs_Set_EthPhyInterface_ReadBackMismatch_ReturnsError( void )
  *
  * \par Expected results
  * - SBS_ETH_PHY_MII, SBS_ETH_PHY_RMII (SBS_REQUEST_OK); the reserved value: SBS_REQUEST_ERROR, output not touched.
- * - NULL pointer: SBS_REQUEST_ERROR.
+ * - SBS_NULL_PTR pointer: SBS_REQUEST_ERROR.
  */
 void Ut_Sbs_Get_EthPhyInterface_DecodesField( void )
 {
@@ -1891,7 +1891,7 @@ void Ut_Sbs_Get_EthPhyInterface_DecodesField( void )
     TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_EthPhyInterface( &phyInterface ) );
     TEST_ASSERT_EQUAL_HEX32( UT_SBS_OUTPUT_PATTERN, phyInterface );
 
-    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_EthPhyInterface( NULL ) );
+    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_EthPhyInterface( SBS_NULL_PTR ) );
 #else
     TEST_IGNORE_MESSAGE( "MCU without Ethernet" );
 #endif
@@ -2002,11 +2002,11 @@ void Ut_Sbs_Set_FpuInterruptMask_ReadBackMismatch_ReturnsError( void )
 /**
  * \brief   Sbs_Get_FpuInterruptMask() decodes FPU_IE and has no side effects.
  *
- * \details Presets FPU_IE = 0x2A with the other bits set to 1, reads the mask, then NULL.
+ * \details Presets FPU_IE = 0x2A with the other bits set to 1, reads the mask, then SBS_NULL_PTR.
  *
  * \par Expected results
  * - SBS_REQUEST_OK, mask 0x2A (divide-by-zero, overflow, inexact), the bits outside of the field are ignored.
- * - NULL pointer: SBS_REQUEST_ERROR.
+ * - SBS_NULL_PTR pointer: SBS_REQUEST_ERROR.
  */
 void Ut_Sbs_Get_FpuInterruptMask_DecodesField( void )
 {
@@ -2020,7 +2020,7 @@ void Ut_Sbs_Get_FpuInterruptMask_DecodesField( void )
     TEST_ASSERT_EQUAL_HEX32( SBS_FPU_INT_DIVIDE_BY_ZERO | SBS_FPU_INT_OVERFLOW | SBS_FPU_INT_INEXACT, mask );
     TEST_ASSERT_EQUAL_HEX32( UT_SBS_FPUIMR_PATTERN, mask );
 
-    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_FpuInterruptMask( NULL ) );
+    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_FpuInterruptMask( SBS_NULL_PTR ) );
 }
 
 /* ================================ MEMORY REMAP ============================ */
@@ -2043,7 +2043,7 @@ void Ut_Sbs_MemoryRemap_Initialized_ReturnsErrorNothingWritten( void )
 
     TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Set_MemoryRemap( SBS_MEMORY_REMAP_UNUSED ) );
     TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_MemoryRemap( &memoryRemap ) );
-    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_MemoryRemap( NULL ) );
+    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_MemoryRemap( SBS_NULL_PTR ) );
 
     TEST_ASSERT_EQUAL_HEX32( UT_SBS_OUTPUT_PATTERN, memoryRemap );
     UtSbs_Check_Noise( 0u );
@@ -2081,13 +2081,13 @@ void Ut_Sbs_Get_BootState_EveryLevel_DecodesCode( void )
 
 
 /**
- * \brief   Sbs_Get_BootState() reports a reserved code and refuses a NULL pointer.
+ * \brief   Sbs_Get_BootState() reports a reserved code and refuses an SBS_NULL_PTR pointer.
  *
  * \details Presets SBS_HDPLSR = 0 (not one of the four codes) and a pattern to the output.
  *
  * \par Expected results
  * - SBS_REQUEST_ERROR, the output is not touched.
- * - NULL pointer: SBS_REQUEST_ERROR.
+ * - SBS_NULL_PTR pointer: SBS_REQUEST_ERROR.
  */
 void Ut_Sbs_Get_BootState_ReservedCode_ReturnsErrorOutputUntouched( void )
 {
@@ -2101,7 +2101,7 @@ void Ut_Sbs_Get_BootState_ReservedCode_ReturnsErrorOutputUntouched( void )
     TEST_ASSERT_EQUAL_HEX32( UT_SBS_OUTPUT_PATTERN, bootState.Hdpl );
     TEST_ASSERT_EQUAL_HEX32( UT_SBS_OUTPUT_PATTERN, bootState.BootAddress );
 
-    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_BootState( NULL ) );
+    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_BootState( SBS_NULL_PTR ) );
 }
 
 
@@ -2121,7 +2121,7 @@ void Ut_Sbs_Get_ProductState_Initialized_ReturnsErrorOutputUntouched( void )
 
     TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_ProductState( &productState ) );
     TEST_ASSERT_EQUAL_HEX32( UT_SBS_OUTPUT_PATTERN, productState );
-    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_ProductState( NULL ) );
+    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_ProductState( SBS_NULL_PTR ) );
 }
 
 
@@ -2222,7 +2222,7 @@ void Ut_Sbs_Get_DebugState_EveryField_DecodesOnlyUnlockCode( void )
  *
  * \par Expected results
  * - HDPL2 and HDPL3 and the reserved code: SBS_REQUEST_ERROR, the output is not touched.
- * - NULL pointer: SBS_REQUEST_ERROR.
+ * - SBS_NULL_PTR pointer: SBS_REQUEST_ERROR.
  */
 void Ut_Sbs_Get_DebugState_Hdpl2And3_ReturnsErrorOutputUntouched( void )
 {
@@ -2242,7 +2242,7 @@ void Ut_Sbs_Get_DebugState_Hdpl2And3_ReturnsErrorOutputUntouched( void )
         TEST_ASSERT_EQUAL_HEX32( UT_SBS_OUTPUT_PATTERN, debugState );
     }
 
-    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_DebugState( NULL ) );
+    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_DebugState( SBS_NULL_PTR ) );
 }
 
 
@@ -2254,7 +2254,7 @@ void Ut_Sbs_Get_DebugState_Hdpl2And3_ReturnsErrorOutputUntouched( void )
  *
  * \par Expected results
  * - SBS_REQUEST_OK, SBS_ERASE_STATE_SRAM for MCLR, SBS_ERASE_STATE_CACHE for IPMEE, the register keeps its value.
- * - NULL pointer: SBS_REQUEST_ERROR.
+ * - SBS_NULL_PTR pointer: SBS_REQUEST_ERROR.
  */
 void Ut_Sbs_Get_EraseState_EveryCombination_DecodesBitsNothingWritten( void )
 {
@@ -2281,7 +2281,7 @@ void Ut_Sbs_Get_EraseState_EveryCombination_DecodesBitsNothingWritten( void )
         TEST_ASSERT_EQUAL_HEX32( regValue, SBS->MESR );
     }
 
-    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_EraseState( NULL ) );
+    TEST_ASSERT_EQUAL( SBS_REQUEST_ERROR, Sbs_Get_EraseState( SBS_NULL_PTR ) );
 }
 
 /* =========================== REGISTER COMPONENT =========================== */

@@ -261,7 +261,7 @@ sbs_ModuleVersion_t Sbs_Get_ModuleVersion( void )
  * \note  Initialization is called once by the startup code of the application before the modules which use
  *        the setters of the module.
  *
- * \pre   Configuration shall be valid: not NULL, every state in its enumeration, the analog booster inactive,
+ * \pre   Configuration shall be valid: not SBS_NULL_PTR, every state in its enumeration, the analog booster inactive,
  *        the modes of the compensation cells in their list and the manual codes in the range of the cell, the break
  *        sources and the FPU exceptions in their sets, the break sources connected earlier contained in the request;
  *        otherwise \ref SBS_REQUEST_ERROR is returned and no SBS register is written. The same holds when the Rcc
@@ -269,7 +269,7 @@ sbs_ModuleVersion_t Sbs_Get_ModuleVersion( void )
  *        compensation cell not ready, mismatch of a read-back) clears the Fast-mode Plus bits, the compensation cells
  *        and the FPU mask again (as \ref Sbs_Deinit), deinitializes the module and returns \ref SBS_REQUEST_ERROR.
  *
- * \param sbsConfig [in]: Pointer to SBS configuration, see \ref sbs_Config_t. Must not be NULL.
+ * \param sbsConfig [in]: Pointer to SBS configuration, see \ref sbs_Config_t. Must not be SBS_NULL_PTR.
  *
  * \return Function processing state. Returns \ref SBS_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref SBS_REQUEST_ERROR.
@@ -385,7 +385,7 @@ void Sbs_Task( void )
  * Default configuration: no Fast-mode Plus pin, analog booster inactive, both compensation cells disabled (fixed
  * code of the reset state), no break source, FPU interrupts of the reset state (all exceptions except the inexact one).
  *
- * \param sbsConfig [out]: Pointer to store default configuration. Must not be NULL.
+ * \param sbsConfig [out]: Pointer to store default configuration. Must not be SBS_NULL_PTR.
  *
  * \return Function processing state. Returns \ref SBS_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref SBS_REQUEST_ERROR.
@@ -468,7 +468,7 @@ sbs_RequestState_t Sbs_Set_FmPlus( sbs_FmPlusPin_t fmPlusPin, sbs_FunctionState_
  *
  * \param fmPlusPin [in]:  Pin, see \ref sbs_FmPlusPin_t
  * \param state     [out]: Pointer to store the state, \ref SBS_FUNCTION_ACTIVE if the high drive is enabled.
- *                         Must not be NULL.
+ *                         Must not be SBS_NULL_PTR.
  *
  * \return Function processing state. Returns \ref SBS_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref SBS_REQUEST_ERROR.
@@ -549,7 +549,8 @@ sbs_RequestState_t Sbs_Get_AnalogBooster( sbs_FunctionState_t * const state )
  *
  * \pre   The module shall be initialized by \ref Sbs_Init.
  *
- * \param compConfig [in]: Pointer to the configuration of the cells, see \ref sbs_IoCompConfig_t. Must not be NULL.
+ * \param compConfig [in]: Pointer to the configuration of the cells, see \ref sbs_IoCompConfig_t. Must not be
+ *                         SBS_NULL_PTR.
  *
  * \return Function processing state. Returns \ref SBS_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref SBS_REQUEST_ERROR.
@@ -592,7 +593,7 @@ sbs_RequestState_t Sbs_Set_IoCompensation( const sbs_IoCompConfig_t * const comp
  *
  * \pre   The module shall be initialized by \ref Sbs_Init.
  *
- * \param readyState [out]: Pointer to store the state. Must not be NULL.
+ * \param readyState [out]: Pointer to store the state. Must not be SBS_NULL_PTR.
  *
  * \return Function processing state. Returns \ref SBS_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref SBS_REQUEST_ERROR.
@@ -712,7 +713,7 @@ sbs_RequestState_t Sbs_Set_BreakSource( sbs_BreakSource_t breakSource )
  *
  * \pre   The module shall be initialized by \ref Sbs_Init.
  *
- * \param breakSource [out]: Pointer to store the connected set, bit mask of SBS_BREAK_xxx. Must not be NULL.
+ * \param breakSource [out]: Pointer to store the connected set, bit mask of SBS_BREAK_xxx. Must not be SBS_NULL_PTR.
  *
  * \return Function processing state. Returns \ref SBS_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref SBS_REQUEST_ERROR.
@@ -801,7 +802,7 @@ sbs_RequestState_t Sbs_Set_EthPhyInterface( sbs_EthPhyInterface_t phyInterface )
  *
  * \pre   The module shall be initialized by \ref Sbs_Init.
  *
- * \param phyInterface [out]: Pointer to store the PHY interface. Must not be NULL.
+ * \param phyInterface [out]: Pointer to store the PHY interface. Must not be SBS_NULL_PTR.
  *
  * \return Function processing state. Returns \ref SBS_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref SBS_REQUEST_ERROR.
@@ -889,7 +890,7 @@ sbs_RequestState_t Sbs_Set_FpuInterruptMask( sbs_FpuInterrupt_t fpuInterrupt )
  * \pre   The module shall be initialized by \ref Sbs_Init.
  *
  * \param fpuInterrupt [out]: Pointer to store the set of the enabled exceptions, bit mask of SBS_FPU_INT_xxx.
- *                            Must not be NULL.
+ *                            Must not be SBS_NULL_PTR.
  *
  * \return Function processing state. Returns \ref SBS_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref SBS_REQUEST_ERROR.
@@ -962,7 +963,7 @@ sbs_RequestState_t Sbs_Get_MemoryRemap( sbs_MemoryRemap_t * const memoryRemap )
  *
  * \pre   The module shall be initialized by \ref Sbs_Init.
  *
- * \param bootState [out]: Pointer to store the boot state. Must not be NULL, not touched on an error.
+ * \param bootState [out]: Pointer to store the boot state. Must not be SBS_NULL_PTR, not touched on an error.
  *
  * \return Function processing state. Returns \ref SBS_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref SBS_REQUEST_ERROR.
@@ -1030,7 +1031,7 @@ sbs_RequestState_t Sbs_Get_ProductState( sbs_ProductState_t * const productState
  *
  * \pre   The module shall be initialized by \ref Sbs_Init.
  *
- * \param debugState [out]: Pointer to store the debug state. Must not be NULL.
+ * \param debugState [out]: Pointer to store the debug state. Must not be SBS_NULL_PTR.
  *
  * \return Function processing state. Returns \ref SBS_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref SBS_REQUEST_ERROR.
@@ -1134,7 +1135,7 @@ sbs_RequestState_t Sbs_Get_DebugState( sbs_DebugState_t * const debugState )
  *
  * \pre   The module shall be initialized by \ref Sbs_Init.
  *
- * \param eraseState [out]: Pointer to store the erase state. Must not be NULL.
+ * \param eraseState [out]: Pointer to store the erase state. Must not be SBS_NULL_PTR.
  *
  * \return Function processing state. Returns \ref SBS_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref SBS_REQUEST_ERROR.
@@ -1237,7 +1238,7 @@ static sbs_RequestState_t Sbs_Check_FunctionState( sbs_FunctionState_t state )
 /**
  * \brief Checks the configuration of the compensation cells, no register is accessed.
  *
- * \param compConfig [in]: Pointer to the configuration of the cells, must not be NULL
+ * \param compConfig [in]: Pointer to the configuration of the cells, must not be SBS_NULL_PTR
  *
  * \return Returns \ref SBS_REQUEST_OK if every mode is in its list and the codes of the manual mode are in the
  *         range of the cell. Otherwise returns \ref SBS_REQUEST_ERROR.
@@ -1292,7 +1293,7 @@ static sbs_RequestState_t Sbs_Check_IoCompConfig( const sbs_IoCompConfig_t * con
 /**
  * \brief Checks the configuration, no register is accessed.
  *
- * \param sbsConfig [in]: Pointer to SBS configuration, must not be NULL
+ * \param sbsConfig [in]: Pointer to SBS configuration, must not be SBS_NULL_PTR
  *
  * \return Returns \ref SBS_REQUEST_OK for a valid configuration (see \ref Sbs_Init), the connected break
  *         sources are not checked here. Otherwise returns \ref SBS_REQUEST_ERROR.
